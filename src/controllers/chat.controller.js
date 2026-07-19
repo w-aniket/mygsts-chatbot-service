@@ -9,6 +9,18 @@ export async function handleChat(req, res) {
       return res.status(400).json({ success: false, message: "Message is required" });
     }
 
+    if (message.length > 1000) {
+      return res.status(400).json({
+        success: false,
+        message: "Message too long. Please keep it under 1000 characters.",
+      });
+    }
+
+    if (!Array.isArray(history)) {
+      return res.status(400).json({ success: false, message: "Invalid history format" });
+    }
+
+
     const model = getModelWithPrompt(systemPrompt);
 
     const chat = model.startChat({ history });
